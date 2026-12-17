@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{SUBJECT}}</title>
+</head>
+<body style="margin:0; padding:0; background-color:#f3f5f8; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color:#1f2937;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#f3f5f8; padding:20px 10px;">
+    <tr>
+      <td align="center">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:600px; background-color:#ffffff; border-radius:12px; overflow:hidden; box-shadow:0 2px 10px rgba(0,0,0,0.06);">
+          <!-- Header -->
+          <tr>
+            <td style="background:linear-gradient(135deg, #1d4ed8 0%, #0284c7 100%); background-color:#1d4ed8; padding:24px 24px 20px 24px; color:#ffffff;">
+              <p style="margin:0 0 6px 0; font-size:12px; letter-spacing:0.08em; text-transform:uppercase; color:#dbeafe; font-weight:600;">
+                Daily Weather &amp; News Briefing
+              </p>
+              <h1 style="margin:0 0 8px 0; font-size:24px; line-height:1.25; font-weight:700; color:#ffffff;">
+                {{CITY}} &middot; {{TEMP_C}}
+              </h1>
+              <p style="margin:0; font-size:14px; color:#e0f2fe;">
+                {{CONDITION}} &nbsp;|&nbsp; Feels like {{FEELS_LIKE_C}} &nbsp;|&nbsp; {{DATE_DISPLAY}}
+              </p>
+            </td>
+          </tr>
+
+          <!-- AI Summary -->
+          <tr>
+            <td style="padding:22px 24px 10px 24px;">
+              <p style="margin:0; font-size:16px; line-height:1.6; color:#111827; font-weight:500;">
+                {{SUMMARY}}
+              </p>
+            </td>
+          </tr>
+
+          <!-- Weather Details Grid -->
+          <tr>
+            <td style="padding:12px 24px;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#f8fafc; border:1px solid #e2e8f0; border-radius:10px;">
+                <tr>
+                  <td width="50%" style="padding:12px 14px; border-bottom:1px solid #e2e8f0; border-right:1px solid #e2e8f0; vertical-align:top;">
+                    <div style="font-size:11px; text-transform:uppercase; color:#64748b; font-weight:600;">High / Low</div>
+                    <div style="font-size:15px; font-weight:700; color:#0f172a; margin-top:2px;">{{TEMP_MAX_C}} / {{TEMP_MIN_C}}</div>
+                  </td>
+                  <td width="50%" style="padding:12px 14px; border-bottom:1px solid #e2e8f0; vertical-align:top;">
+                    <div style="font-size:11px; text-transform:uppercase; color:#64748b; font-weight:600;">Rain Chance (12h)</div>
+                    <div style="font-size:15px; font-weight:700; color:#0f172a; margin-top:2px;">{{RAIN_CHANCE}} ({{PRECIP_MM}})</div>
+                  </td>
+                </tr>
+                <tr>
+                  <td width="50%" style="padding:12px 14px; border-bottom:1px solid #e2e8f0; border-right:1px solid #e2e8f0; vertical-align:top;">
+                    <div style="font-size:11px; text-transform:uppercase; color:#64748b; font-weight:600;">Humidity &amp; Wind</div>
+                    <div style="font-size:15px; font-weight:700; color:#0f172a; margin-top:2px;">{{HUMIDITY}} &middot; {{WIND_SPEED}}</div>
+                  </td>
+                  <td width="50%" style="padding:12px 14px; border-bottom:1px solid #e2e8f0; vertical-align:top;">
+                    <div style="font-size:11px; text-transform:uppercase; color:#64748b; font-weight:600;">UV Index (Now / Max)</div>
+                    <div style="font-size:15px; font-weight:700; color:#0f172a; margin-top:2px;">{{UV_INDEX}}</div>
+                  </td>
+                </tr>
+                <tr>
+                  <td width="50%" style="padding:12px 14px; border-right:1px solid #e2e8f0; vertical-align:top;">
+                    <div style="font-size:11px; text-transform:uppercase; color:#64748b; font-weight:600;">Air Quality (US AQI)</div>
+                    <div style="font-size:15px; font-weight:700; color:#0f172a; margin-top:2px;">{{AQI_DISPLAY}}</div>
+                  </td>
+                  <td width="50%" style="padding:12px 14px; vertical-align:top;">
+                    <div style="font-size:11px; text-transform:uppercase; color:#64748b; font-weight:600;">Sunrise / Sunset</div>
+                    <div style="font-size:15px; font-weight:700; color:#0f172a; margin-top:2px;">{{SUNRISE}} / {{SUNSET}}</div>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- What to Carry / Wear -->
+          <tr>
+            <td style="padding:12px 24px 6px 24px;">
+              <h2 style="margin:0 0 10px 0; font-size:16px; color:#0f172a; border-bottom:2px solid #e2e8f0; padding-bottom:6px;">
+                What to Carry / Wear
+              </h2>
+              <ul style="margin:0; padding-left:20px; font-size:14px; line-height:1.6; color:#334155;">
+                {{CARRY_LIST_HTML}}
+              </ul>
+            </td>
+          </tr>
+
+          <!-- Precautions -->
+          <tr>
+            <td style="padding:12px 24px 6px 24px;">
+              <h2 style="margin:0 0 10px 0; font-size:16px; color:#0f172a; border-bottom:2px solid #e2e8f0; padding-bottom:6px;">
+                Precautions &amp; Preparation
+              </h2>
+              <ul style="margin:0; padding-left:20px; font-size:14px; line-height:1.6; color:#334155;">
+                {{PRECAUTIONS_HTML}}
+              </ul>
+            </td>
+          </tr>
+
+          <!-- Top News -->
+          <tr>
+            <td style="padding:12px 24px 14px 24px;">
+              <h2 style="margin:0 0 12px 0; font-size:16px; color:#0f172a; border-bottom:2px solid #e2e8f0; padding-bottom:6px;">
+                Top News
+              </h2>
+              <h3 style="margin:0 0 6px 0; font-size:13px; text-transform:uppercase; letter-spacing:0.04em; color:#475569;">
+                International
+              </h3>
+              <ul style="margin:0 0 12px 0; padding-left:20px; font-size:14px; line-height:1.5; color:#334155;">
+                {{INTL_NEWS_HTML}}
+              </ul>
+              <h3 style="margin:0 0 6px 0; font-size:13px; text-transform:uppercase; letter-spacing:0.04em; color:#475569;">
+                India
+              </h3>
+              <ul style="margin:0; padding-left:20px; font-size:14px; line-height:1.5; color:#334155;">
+                {{INDIA_NEWS_HTML}}
+              </ul>
+            </td>
+          </tr>
+
+          <!-- Closing -->
+          <tr>
+            <td style="padding:8px 24px 22px 24px;">
+              <div style="background-color:#eff6ff; border-left:4px solid #2563eb; padding:12px 14px; border-radius:0 8px 8px 0;">
+                <p style="margin:0; font-size:14px; line-height:1.5; color:#1e3a8a; font-weight:500;">
+                  {{CLOSING}}
+                </p>
+              </div>
+            </td>
+          </tr>
+
+          <!-- Footer -->
+          <tr>
+            <td style="background-color:#f8fafc; padding:14px 24px; border-top:1px solid #e2e8f0; font-size:12px; color:#64748b; text-align:center;">
+              Location source: {{LOCATION_SOURCE}} &nbsp;|&nbsp; Briefing engine: {{BRIEFING_SOURCE}} &nbsp;|&nbsp; Updated {{DATE_DISPLAY}}
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>

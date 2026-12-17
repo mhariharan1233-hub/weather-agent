@@ -1,0 +1,49 @@
+name: Daily Weather and News Email
+
+on:
+  schedule:
+    # 15:58 IST = 10:28 UTC (GitHub Actions cron runs in UTC)
+    - cron: "28 10 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: daily-weather-news-email
+  cancel-in-progress: false
+
+jobs:
+  send-briefing:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run daily weather and news briefing
+        run: python main.py --now
+        env:
+          SMTP_HOST: smtp.gmail.com
+          SMTP_PORT: "587"
+          TIMEZONE: Asia/Kolkata
+          USE_FALLBACK_LOCATION: "true"
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          EMAIL_FROM: ${{ secrets.EMAIL_FROM }}
+          EMAIL_TO: ${{ secrets.EMAIL_TO }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+          FALLBACK_LAT: ${{ vars.FALLBACK_LAT }}
+          FALLBACK_LON: ${{ vars.FALLBACK_LON }}
+          FALLBACK_CITY: ${{ vars.FALLBACK_CITY }}

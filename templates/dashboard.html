@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daily Weather &amp; News Dashboard</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --card-muted: #f8fafc;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --secondary-bg: #e2e8f0;
+      --secondary-text: #0f172a;
+      --success-bg: #dcfce7;
+      --success-text: #166534;
+      --warn-bg: #fef9c3;
+      --warn-text: #854d0e;
+      --error-bg: #fee2e2;
+      --error-text: #991b1b;
+      --info-bg: #eff6ff;
+      --info-text: #1e3a8a;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b1120;
+        --card: #111827;
+        --card-muted: #1e293b;
+        --text: #f1f5f9;
+        --muted: #94a3b8;
+        --border: #1f2937;
+        --accent: #3b82f6;
+        --accent-hover: #60a5fa;
+        --secondary-bg: #1f2937;
+        --secondary-text: #f1f5f9;
+        --success-bg: #14532d;
+        --success-text: #bbf7d0;
+        --warn-bg: #713f12;
+        --warn-text: #fef08a;
+        --error-bg: #7f1d1d;
+        --error-text: #fecaca;
+        --info-bg: #1e3a8a;
+        --info-text: #dbeafe;
+      }
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 20px 14px 40px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #1d4ed8 0%, #0284c7 100%);
+      color: #ffffff;
+      border: none;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .hero-eyebrow {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      opacity: 0.88;
+      font-weight: 600;
+      margin: 0 0 4px;
+    }
+
+    .hero-title {
+      margin: 0;
+      font-size: 28px;
+      line-height: 1.2;
+      font-weight: 700;
+    }
+
+    .hero-sub {
+      margin: 6px 0 0;
+      font-size: 14px;
+      opacity: 0.92;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    button {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.08s ease, opacity 0.15s ease;
+    }
+
+    button:active { transform: scale(0.98); }
+
+    .btn-refresh {
+      background: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+    }
+
+    .btn-refresh:hover { background: rgba(255, 255, 255, 0.28); }
+
+    .btn-send {
+      background: #ffffff;
+      color: #1d4ed8;
+    }
+
+    .btn-send:hover { opacity: 0.92; }
+
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .alert {
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-size: 14px;
+      font-weight: 500;
+      border: 1px solid var(--border);
+    }
+
+    .alert-success { background: var(--success-bg); color: var(--success-text); }
+    .alert-error { background: var(--error-bg); color: var(--error-text); }
+    .alert-info { background: var(--info-bg); color: var(--info-text); }
+
+    .grid-metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+    }
+
+    .metric {
+      background: var(--card-muted);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+
+    .metric-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .metric-value {
+      font-size: 18px;
+      font-weight: 700;
+      margin-top: 4px;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+
+    h2 {
+      margin: 0 0 12px;
+      font-size: 17px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+    }
+
+    ul {
+      margin: 0;
+      padding-left: 20px;
+    }
+
+    li {
+      margin-bottom: 6px;
+      font-size: 14px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .badge-light { background: var(--success-bg); color: var(--success-text); }
+    .badge-moderate { background: var(--warn-bg); color: var(--warn-text); }
+    .badge-heavy { background: var(--error-bg); color: var(--error-text); }
+
+    .status-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 14px;
+    }
+
+    .muted { color: var(--muted); }
+    .closing-box {
+      background: var(--info-bg);
+      color: var(--info-text);
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-weight: 500;
+      font-size: 14px;
+      margin-top: 12px;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <!-- Hero Header -->
+    <section class="card hero">
+      <div>
+        <p class="hero-eyebrow">Daily Weather &amp; News Agent</p>
+        <h1 class="hero-title">
+          {{ weather_emoji }}
+          {% if data %}
+            {{ data.location.city }} &middot; {{ data.weather.temperature_c if data.weather.temperature_c is not none else "N/A" }}&deg;C
+          {% else %}
+            Setup Required
+          {% endif %}
+        </h1>
+        <p class="hero-sub">
+          {% if data %}
+            {{ data.weather.condition }}
+            &nbsp;|&nbsp; Feels like {{ data.weather.feels_like_c if data.weather.feels_like_c is not none else "N/A" }}&deg;C
+            &nbsp;|&nbsp; Last refreshed: {{ refreshed_at }}
+          {% else %}
+            Configure <code>.env</code> to load live weather, Gemini briefing, and news data.
+          {% endif %}
+        </p>
+      </div>
+      <div class="actions">
+        <form method="post" action="{{ url_for('refresh') }}">
+          <button type="submit" class="btn-refresh" {% if not config_ready %}disabled{% endif %}>
+            &#x1F504; Refresh
+          </button>
+        </form>
+        <form method="post" action="{{ url_for('send_email_now') }}">
+          <button type="submit" class="btn-send" {% if not config_ready %}disabled{% endif %}>
+            &#x2709;&#xFE0F; Send email now
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Flash / Error Notices -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="alert alert-{{ category if category in ['success', 'error', 'info'] else 'info' }}">
+            {{ message }}
+          </div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    {% if config_error %}
+      <div class="alert alert-error">
+        <strong>Configuration issue:</strong> {{ config_error }}
+      </div>
+    {% endif %}
+
+    {% if fetch_error %}
+      <div class="alert alert-error">
+        <strong>Data refresh issue:</strong> {{ fetch_error }}
+      </div>
+    {% endif %}
+
+    {% if data and briefing %}
+      <!-- Live Weather Metrics -->
+      <section class="card">
+        <h2>Live Conditions</h2>
+        <div class="grid-metrics">
+          <div class="metric">
+            <div class="metric-label">Temperature</div>
+            <div class="metric-value">{{ data.weather.temperature_c if data.weather.temperature_c is not none else "N/A" }}&deg;C</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label">Rain Chance (12h)</div>
+            <div class="metric-value">{{ data.weather.max_rain_prob_12h_pct if data.weather.max_rain_prob_12h_pct is not none else "N/A" }}%</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label">Wind</div>
+            <div class="metric-value">{{ data.weather.wind_speed_kmh if data.weather.wind_speed_kmh is not none else "N/A" }} km/h</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label">UV Index</div>
+            <div class="metric-value">{{ data.weather.uv_index if data.weather.uv_index is not none else "N/A" }}</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label">Air Quality (US AQI)</div>
+            <div class="metric-value">
+              {% if data.air_quality and data.air_quality.us_aqi is not none %}
+                {{ data.air_quality.us_aqi }} ({{ data.air_quality.category }})
+              {% else %}
+                Unavailable
+              {% endif %}
+            </div>
+          </div>
+          <div class="metric">
+            <div class="metric-label">Condition</div>
+            <div class="metric-value">{{ weather_emoji }} {{ data.weather.condition }}</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Gemini Briefing -->
+      <section class="card">
+        <h2>AI Briefing</h2>
+        <p style="margin-top:0; font-size:15px;">{{ briefing.summary }}</p>
+
+        <div class="two-col">
+          <div>
+            <h3 style="margin:0 0 8px; font-size:15px;">What to Carry / Wear</h3>
+            <ul>
+              {% for item in briefing.carry_list %}
+                <li>{{ item }}</li>
+              {% endfor %}
+            </ul>
+          </div>
+          <div>
+            <h3 style="margin:0 0 8px; font-size:15px;">Precautions</h3>
+            <ul>
+              {% for tip in briefing.precautions %}
+                <li>{{ tip }}</li>
+              {% endfor %}
+            </ul>
+          </div>
+        </div>
+
+        <div class="closing-box">
+          {{ briefing.closing }}
+        </div>
+      </section>
+
+      <!-- Top News Card -->
+      <section class="card">
+        <h2>Top News</h2>
+        <div class="two-col">
+          <div>
+            <h3 style="margin:0 0 8px; font-size:15px;">International</h3>
+            <ul>
+              {% if data.news and data.news.international %}
+                {% for item in data.news.international %}
+                  <li>
+                    <a href="{{ item.link }}" target="_blank" rel="noopener noreferrer" style="color:var(--accent); font-weight:600; text-decoration:none;">{{ item.title }}</a>
+                    {% if briefing.international_news and loop.index0 < briefing.international_news|length and briefing.international_news[loop.index0] != item.title %}
+                      <div class="muted" style="font-size:13px; margin-top:2px;">{{ briefing.international_news[loop.index0] }}</div>
+                    {% endif %}
+                  </li>
+                {% endfor %}
+              {% else %}
+                <li class="muted">No news available right now.</li>
+              {% endif %}
+            </ul>
+          </div>
+          <div>
+            <h3 style="margin:0 0 8px; font-size:15px;">India</h3>
+            <ul>
+              {% if data.news and data.news.india %}
+                {% for item in data.news.india %}
+                  <li>
+                    <a href="{{ item.link }}" target="_blank" rel="noopener noreferrer" style="color:var(--accent); font-weight:600; text-decoration:none;">{{ item.title }}</a>
+                    {% if briefing.india_news and loop.index0 < briefing.india_news|length and briefing.india_news[loop.index0] != item.title %}
+                      <div class="muted" style="font-size:13px; margin-top:2px;">{{ briefing.india_news[loop.index0] }}</div>
+                    {% endif %}
+                  </li>
+                {% endfor %}
+              {% else %}
+                <li class="muted">No news available right now.</li>
+              {% endif %}
+            </ul>
+          </div>
+        </div>
+      </section>
+    {% endif %}
+
+    <!-- Scheduler & Email Status -->
+    <section class="card">
+      <h2>Scheduler &amp; Email Status</h2>
+      <div class="status-row">
+        <div>
+          <div class="metric-label">Next Scheduled Email</div>
+          <div style="margin-top:4px; font-weight:600;">{{ next_scheduled_run }}</div>
+        </div>
+        <div>
+          <div class="metric-label">Last Email Attempt</div>
+          <div style="margin-top:4px; font-weight:600;">{{ last_email_status }}</div>
+        </div>
+        <div>
+          <div class="metric-label">Cache TTL</div>
+          <div style="margin-top:4px; font-weight:600;">10 minutes</div>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
